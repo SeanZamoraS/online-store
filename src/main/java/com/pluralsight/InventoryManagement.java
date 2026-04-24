@@ -57,4 +57,43 @@ public class InventoryManagement
 
     }
 
+    public static ArrayList<Product> searchProduct(String userInput, HashMap<String, Product> completeTable)
+    {
+        //search by name only for now, may add more with a switch + option parameter
+        //1 = by name 2 = by sku 3 = by department etc.
+
+        //i think doing it this way might be a little ugly there is probably a better solution
+
+        ArrayList<Product> searchedProducts = new ArrayList<>();
+        int count = 0;
+
+        while(!completeTable.isEmpty())
+        {
+            ++count;
+            String sCount = Integer.toString(count);
+
+            Product currentProduct = completeTable.get(sCount);
+            String currentName = currentProduct.getProductName();
+
+            //char firstCharacter = currentName.charAt(0); String sFC = String.valueOf(firstCharacter);
+            //char secondCharacter = currentName.charAt(1); String sSC = String.valueOf(secondCharacter);
+            //char thirdCharacter = currentName.charAt(2); String sTC = String.valueOf(thirdCharacter);
+            //String firstThreeCharacters = sFC + sSC + sTC;
+
+            //I totally forgot substring existed
+            String firstThreeChracters = currentName.substring(0,2);
+
+            if (userInput.toLowerCase().contains(currentName.toLowerCase()) ||
+                    userInput.contains(firstThreeChracters))
+            {
+                searchedProducts.add(currentProduct);
+            }
+
+            completeTable.remove(sCount);
+
+        }
+
+        return searchedProducts;
+    }
+
 }
